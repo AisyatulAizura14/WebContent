@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" type="image/png" href="eskay.png">
+    <meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bistro Delight | Corporate Booking</title>
+    <style>
+        :root {
+            --primary-color: #d9534f;
+            --secondary-color: #2c3e50;
+            --accent-color: #f1c40f;
+            --background-light: #f8f9fa;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+
+        body { 
+            background-color: var(--background-light); 
+            color: var(--text-dark); 
+            line-height: 1.6; 
+        }
+        
+        header { 
+            background-color: var(--secondary-color); 
+            color: var(--white); 
+            padding: 1rem 2rem; 
+        }
+
+        .nav-container { 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+
+        .logo h1 { 
+            color: var(--accent-color); 
+        }
+
+        nav a { 
+            color: var(--white); 
+            text-decoration: none; 
+            margin-left: 1.5rem; 
+            font-weight: 600; 
+        }
+
+        nav a:hover, nav a.active { 
+            color: var(--accent-color); 
+        }
+
+        .form-container { 
+            max-width: 600px; 
+            margin: 3rem auto; 
+            background: var(--white); 
+            padding: 2.5rem; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+        }
+
+        .form-container h2 { 
+            color: var(--secondary-color); 
+            margin-bottom: 1.5rem; 
+            border-bottom: 3px solid var(--primary-color); 
+            padding-bottom: 0.5rem; 
+        }
+        
+        .field-group { 
+            margin-bottom: 1.2rem; 
+        }
+        .field-group label { 
+            display: block; 
+            font-weight: 600; 
+            margin-bottom: 0.3rem; 
+            color: var(--secondary-color); 
+        }
+
+        .field-group input, .field-group select { 
+            width: 100%; 
+            padding: 0.7rem; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+            font-size: 1rem; 
+        }
+        
+        .btn-reserve { 
+            background-color: #27ae60; 
+            color: var(--white); 
+            border: none; 
+            padding: 0.9rem; 
+            border-radius: 4px; 
+            font-size: 1.1rem; 
+            font-weight: bold; 
+            cursor: pointer; 
+            width: 100%; 
+            transition: background-color 0.2s; 
+        }
+
+        .btn-reserve:hover { 
+            background-color: #219152;
+        }
+
+        footer { 
+            background: var(--secondary-color); 
+            color: #bbb; 
+            text-align: center;
+             padding: 1.5rem; 
+             margin-top: 5rem; 
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><h1>Eskay Bistro Delight</h1></div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="menu.html">Order Menu</a>
+                <a href="about.html">Our Story</a>
+                <a href="reservation.html" class="active">Table Booking</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="form-container">
+        <h2>Reserve A Corporate Table</h2>
+        <form id="reserveForm">
+            <div class="field-group">
+                <label for="res-name">Reservation Name</label>
+                <input type="text" id="res-name" required placeholder="Under what name?">
+            </div>
+            <div class="field-group">
+                <label for="res-guests">Number of Guests</label>
+                <input type="number" id="res-guests" min="1" max="20" required value="2">
+            </div>
+            <div class="field-group">
+                <label for="res-date">Preferred Date</label>
+                <input type="date" id="res-date" required>
+            </div>
+            <div class="field-group">
+                <label for="res-time">Dining Time Window</label>
+                <select id="res-time">
+                    <option>12:00 PM (Lunch Session)</option>
+                    <option>2:00 PM (Lunch Session)</option>
+                    <option>6:00 PM (Dinner Session)</option>
+                    <option>8:00 PM (Dinner Session)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-reserve">Secure Table Seat</button>
+        </form>
+    </main>
+
+    <footer><p>&copy; 2026 Eskay Bistro Delight Corporate System. All rights reserved.</p></footer>
+
+    <script>
+        document.getElementById('reserveForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('res-name').value;
+            alert(`Booking Request Received! Table reserved under "${name}". A confirmation calendar invite has been dispatched to your email.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>

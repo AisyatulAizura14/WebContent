@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" type="image/png" href="eskay.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Eskay Bistro Delight | Premium Corporate Dining</title>
+    <style>
+        :root {
+            --primary-color: #d9534f;
+            --secondary-color: #2c3e50;
+            --accent-color: #f1c40f;
+            --background-light: #f8f9fa;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+        * 
+        { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+        body { 
+            background-color: var(--background-light); 
+            color: var(--text-dark); 
+            line-height: 1.6; 
+        }
+        
+        header {
+            background-color: var(--secondary-color); 
+            color: var(--white); 
+            padding: 1rem 2rem; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+
+        .nav-container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+
+        .logo h1 { 
+            color: var(--accent-color); 
+        }
+
+        nav a { 
+            color: var(--white); 
+            text-decoration: none; 
+            margin-left: 1.5rem; 
+            font-weight: 600; 
+            transition: color 0.2s; 
+        }
+
+        nav a:hover, nav a.active { 
+            color: var(--accent-color); 
+        }
+
+        .hero { 
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), 
+            url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200')no-repeat center center/cover;
+            height: 70vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            color: var(--white); 
+            text-align: center; 
+            padding: 0 1rem;
+        }
+
+        .hero h2 { 
+            font-size: 3rem; 
+            margin-bottom: 1rem; 
+        }
+
+        .hero p { 
+            font-size: 1.2rem; 
+            margin-bottom: 2rem; 
+            max-width: 600px;
+        }
+
+        .btn-hero { 
+            background-color: var(--primary-color); 
+            color: var(--white); 
+            padding: 0.8rem 2rem; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            font-weight: bold; 
+            font-size: 1.1rem; 
+            transition: background 0.2s; 
+        }
+
+        .btn-hero:hover { 
+            background-color: #c9302c; 
+        }
+
+        .features { 
+            max-width: 1200px; 
+            margin: 4rem auto; 
+            padding: 0 1rem; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 2rem; 
+            text-align: center; 
+        }
+
+        .feature-card { 
+            background: var(--white); 
+            padding: 2rem; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+        }
+
+        .feature-card h3 { 
+            color: var(--secondary-color); 
+            margin-bottom: 0.5rem; 
+        }
+
+        footer { 
+            background: var(--secondary-color); 
+            color: #bbb; 
+            text-align: center; 
+            padding: 1.5rem; 
+            margin-top: 4rem; 
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><h1>Eskay Bistro Delight</h1></div>
+            <nav>
+                <a href="index.html" class="active">Home</a>
+                <a href="menu.html">Order Menu</a>
+                <a href="about.html">Our Story</a>
+                <a href="reservation.html">Table Booking</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <header style="text-align: center;">
+        <img src="eskay.png" style="height: 150px; border-radius: 50%; border: 10px solid #221C35; display: block; margin: 0 auto 15px auto;">
+        <h2>Exquisite Dining, Delivered Instantly</h2>
+        <p>Experience gourmet culinary creations prepared by premium chefs right from your desktop or phone screen.</p>
+        <a href="menu.html" class="btn-hero">Explore Our Menu & Order</a>
+    </section>
+
+    <main class="features">
+        <div class="feature-card">
+            <h3>Fresh Ingredients</h3>
+            <p>Every single dish is curated using high-quality organic produce sourced directly from local farms.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Expert Chefs</h3>
+            <p>Our kitchen is managed by culinary specialists dedicated to exceptional standards of flavor presentation.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Fast Service</h3>
+            <p>Real-time order tracking ensures your corporate meals arrive piping hot exactly when scheduled.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Eskay Bistro Delight Corporate System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

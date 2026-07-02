@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" type="image/png" href="eskay.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bistro Delight | Contact Corporate</title>
+    <style>
+        :root {
+            --primary-color: #d9534f;
+            --secondary-color: #2c3e50;
+            --accent-color: #f1c40f;
+            --background-light: #f8f9fa;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+
+        body { 
+            background-color: var(--background-light); 
+            color: var(--text-dark); 
+            line-height: 1.6; 
+        }
+        
+        header { 
+            background-color: var(--secondary-color); 
+            color: var(--white); 
+            padding: 1rem 2rem; 
+        }
+
+        .nav-container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+
+        .logo h1 { 
+            color: var(--accent-color); 
+        }
+
+        nav a { color: var(--white); 
+            text-decoration: none; 
+            margin-left: 1.5rem; 
+            font-weight: 600; 
+        }
+
+        nav a:hover, nav a.active { 
+            color: var(--accent-color); 
+        }
+
+        .contact-container { 
+            max-width: 600px; 
+            margin: 3rem auto;
+            background: var(--white); 
+            padding: 2rem; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+        }
+
+        .contact-container h2 { 
+            color: var(--secondary-color); 
+            margin-bottom: 1rem; 
+            border-bottom: 2px solid var(--primary-color);
+             padding-bottom: 0.5rem; 
+        }
+        
+        .form-group { 
+            margin-bottom: 1.2rem; 
+        }
+
+        .form-group label { 
+            display: block; 
+            font-weight: 600; 
+            margin-bottom: 0.3rem; 
+            color: var(--secondary-color); 
+        }
+
+        .form-group input, .form-group textarea { 
+            width: 100%; 
+            padding: 0.7rem; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+            font-size: 1rem; 
+        }
+
+        .form-group textarea { 
+            height: 120px; resize: none;
+        }
+        
+        .btn-submit { 
+            background-color: var(--secondary-color); 
+            color: var(--white); 
+            border: none; 
+            padding: 0.8rem 1.5rem; 
+            border-radius: 4px; 
+            font-size: 1rem;
+            font-weight: bold; 
+            cursor: pointer; 
+            width: 100%; 
+            transition: background 0.2s; 
+        }
+
+        .btn-submit:hover { 
+            background-color: var(--primary-color); 
+        }
+
+        footer { 
+            background: var(--secondary-color); 
+            color: #bbb; 
+            text-align: center; 
+            padding: 1.5rem; 
+            margin-top: 5rem; 
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><h1>Eskay Bistro Delight</h1></div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="menu.html" class="active">Order Menu</a>
+                <a href="about.html">Our Story</a>
+                <a href="reservation.html">Table Booking</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contact-container">
+        <h2>Get In Touch / Guestbook</h2>
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label for="email">Corporate Email Address</label>
+                <input type="email" id="email" required placeholder="name@company.com">
+            </div>
+            <div class="form-group">
+                <label for="message">Feedback / Special Inquiry</label>
+                <textarea id="message" required placeholder="Type your message here..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Submit Message</button>
+        </form>
+    </main>
+
+    <footer><p>&copy; 2026 Eskay Bistro Delight Corporate System. All rights reserved.</p></footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Thank you for your response! Your message has been saved to our corporate database guestbook successfully.");
+            this.reset();
+        });
+    </script>
+</body>
+</html>

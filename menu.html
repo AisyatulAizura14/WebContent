@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" type="image/png" href="eskay.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bistro Delight | Menu & Ordering</title>
+    <style>
+        :root {
+            --primary-color: #d9534f;
+            --secondary-color: #2c3e50;
+            --accent-color: #f1c40f;
+            --background-light: #f8f9fa;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+
+        body { 
+            background-color: var(--background-light); 
+            color: var(--text-dark); 
+            line-height: 1.6;
+        }
+        
+        header { 
+            background-color: var(--secondary-color); 
+            color: var(--white); 
+            padding: 1rem 2rem; 
+            position: sticky; 
+            top: 0;
+            z-index: 1000; 
+        }
+
+        .nav-container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+
+        .logo h1 { 
+            color: var(--accent-color); 
+        }
+
+        nav a { 
+            color: var(--white); 
+            text-decoration: none; 
+            margin-left: 1.5rem; 
+            font-weight: 600; 
+        }
+
+        nav a:hover, nav a.active { 
+            color: var(--accent-color); 
+        }
+
+        .container { 
+            max-width: 1200px; 
+            margin: 2rem auto; 
+            padding: 0 1rem; 
+            display: grid; 
+            grid-template-columns: 2fr 1fr; 
+            gap: 2rem; 
+        }
+
+        @media (max-width: 768px) { 
+            .container { grid-template-columns: 1fr; } 
+        }
+
+        .menu-title { 
+            margin-bottom: 1.5rem; 
+            border-bottom: 3px solid var(--primary-color); 
+            padding-bottom: 0.5rem;
+            color: var(--secondary-color); 
+        }
+
+        .menu-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+            gap: 1.5rem; 
+        }
+
+        .menu-item { 
+            background: var(--white); 
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            transition: transform 0.3s; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+        }
+
+        .menu-item:hover { 
+            transform: translateY(-5px);
+        }
+
+        .menu-info { 
+            padding: 1.2rem; 
+        }
+
+        .menu-info h3 { 
+            color: var(--secondary-color); 
+            margin-bottom: 0.5rem; 
+        }
+
+        .menu-info p { 
+            font-size: 0.9rem; 
+            color: #777; 
+            margin-bottom: 1rem; 
+            height: 40px; 
+            overflow: hidden; }
+
+        .menu-footer { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+
+        .price { 
+            font-weight: bold; 
+            color: var(--primary-color); 
+            font-size: 1.1rem; }
+
+        .btn-add { 
+            background-color: var(--primary-color); 
+            color: var(--white); 
+            border: none; 
+            padding: 0.5rem 1rem; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-weight: 600; 
+        }
+
+        .btn-add:hover { 
+            background-color: #c9302c; 
+        }
+
+        .cart-panel { 
+            background: var(--white); 
+            padding: 1.5rem; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            position: sticky; 
+            top: 100px; 
+            height: fit-content; 
+        }
+
+        .cart-panel h2 { 
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 0.5rem; 
+            margin-bottom: 1rem; 
+            color: var(--secondary-color); 
+        }
+
+        .cart-items { 
+            max-height: 300px; 
+            overflow-y: auto; 
+            margin-bottom: 1rem; 
+        }
+
+        .cart-row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 0.75rem 0; 
+            border-bottom: 1px solid #eee; 
+        }
+
+        .cart-row-qty { 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem;
+            margin-top: 0.2rem; 
+        }
+
+        .qty-btn { 
+            background: #eee; 
+            border: none; 
+            width: 24px; 
+            height: 24px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-weight: bold; 
+        }
+
+        .cart-totals { 
+            margin-top: 1rem; 
+            padding-top: 1rem;
+            border-top: 2px dashed #ccc; 
+        }
+
+        .totals-row { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 0.5rem; 
+        }
+
+        .grand-total { 
+            font-size: 1.3rem; 
+            font-weight: bold; 
+            color: var(--secondary-color); 
+        }
+
+        .btn-checkout { 
+            width: 100%; 
+            background-color: #27ae60; 
+            color: var(--white); 
+            border: none; 
+            padding: 0.8rem; 
+            border-radius: 4px; 
+            font-size: 1.1rem; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin-top: 1rem; 
+        }
+
+        .btn-checkout:hover { 
+            background-color: #219152;
+        }
+
+        .empty-message { 
+            text-align: center; 
+            color: #999; 
+            padding: 2rem 0; 
+        }
+
+        .modal-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.6);
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 2000; 
+            opacity: 0;
+            pointer-events: none; 
+            transition: opacity 0.3s; 
+        }
+
+        .modal-overlay.active { 
+            opacity: 1; 
+            pointer-events: auto; 
+        }
+
+        .modal-content { 
+            background: var(--white); 
+            padding: 2rem; 
+            border-radius: 8px; 
+            max-width: 450px; 
+            width: 90%; 
+            text-align: center; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
+        }
+
+        .modal-icon { 
+            font-size: 3.5rem; 
+            color: #27ae60; 
+            margin-bottom: 1rem; 
+        }
+
+        .btn-close-modal { 
+            background-color: var(--secondary-color); 
+            color: var(--white); 
+            border: none; 
+            padding: 0.6rem 1.5rem; 
+            border-radius: 4px; 
+            margin-top: 1.5rem; 
+            cursor: pointer; 
+        }
+
+        footer { 
+            background: var(--secondary-color); 
+            color: #bbb; 
+            text-align: center; 
+            padding: 1.5rem; 
+            margin-top: 4rem; 
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><h1>Eskay Bistro Delight</h1></div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="menu.html" class="active">Order Menu</a>
+                <a href="about.html">Our Story</a>
+                <a href="reservation.html">Table Booking</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="menu-section">
+            <h2 class="menu-title">Our Culinary Menu</h2>
+            <div class="menu-grid" id="menu-container"></div>
+        </section>
+
+        <section class="cart-panel">
+            <h2>Your Order Summary</h2>
+            <div class="cart-items" id="cart-items-container">
+                <div class="empty-message">Your cart is empty. Pick a dish to get started!</div>
+            </div>
+            <div class="cart-totals">
+                <div class="totals-row"><span>Subtotal</span><span id="subtotal-val">RM 0.00</span></div>
+                <div class="totals-row"><span>Service Tax (6%)</span><span id="tax-val">RM 0.00</span></div>
+                <div class="totals-row grand-total"><span>Total</span><span id="grand-total-val">RM 0.00</span></div>
+            </div>
+            <button class="btn-checkout" id="checkout-btn">Confirm & Place Order</button>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-icon">✔</div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for dining with Bistro Delight. Your details have been transmitted directly to our kitchen crew.</p>
+            <button class="btn-close-modal" id="close-modal-btn">Awesome</button>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2026 Eskay Bistro Delight Corporate System. All rights reserved.</p></footer>
+
+    <script>
+        const menuProducts = [
+            { id: 1, name: "Signature Beef Burger", price: 18.90, desc: "Juicy premium beef patty with sharp cheddar and special sauce." },
+            { id: 2, name: "Smoked Salmon Pasta", price: 24.50, desc: "Al dente fettuccine tossed in a rich, creamy dill white-sauce." },
+            { id: 3, name: "Grilled Herb Chicken", price: 22.00, desc: "Tender chicken breast marinated in rosemary, served with mash." },
+            { id: 4, name: "Classic Fish & Chips", price: 19.50, desc: "Crispy golden-battered cod fish fillet with tartar sauce and fries." },
+            
+            { id: 5, name: "Crispy Caesar Salad", price: 14.00, desc: "Fresh romaine lettuce, crunchy croutons, shaved parmesan." },
+            { id: 6, name: "Wild Mushroom Soup", price: 10.50, desc: "Earthy, velvety slow-simmered cream soup with garlic bread." },
+            { id: 7, name: "Golden Onion Rings", price: 8.00, desc: "Deep-fried battered sweet onion rings served with BBQ dip." },
+            { id: 8, name: "Truffle Parmesan Fries", price: 12.00, desc: "Straight-cut crispy potato fries tossed in aromatic truffle oil." },
+
+            { id: 9, name: "Iced Caramel Macchiato", price: 11.90, desc: "Freshly brewed espresso over milk and buttery sweet caramel." },
+            { id: 10, name: "Fizzy Lemon Mint Mocktail", price: 8.50, desc: "Invigorating blend of muddled mint leaves, fresh lime, and soda." },
+            { id: 11, name: "Matcha Green Tea Latte", price: 12.50, desc: "Premium pure Japanese matcha whisked with velvety steamed milk." },
+            { id: 12, name: "Chocolate Lava Cake", price: 15.00, desc: "Warm decadent chocolate cake with a molten core and vanilla ice cream." }
+        ];
+
+        let cart = {};
+        const menuContainer = document.getElementById('menu-container');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const subtotalVal = document.getElementById('subtotal-val');
+        const taxVal = document.getElementById('tax-val');
+        const grandTotalVal = document.getElementById('grand-total-val');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const successModal = document.getElementById('success-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        function initMenu() {
+            menuContainer.innerHTML = menuProducts.map(product => `
+                <div class="menu-item">
+                    <div class="menu-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.desc}</p>
+                        <div class="menu-footer">
+                            <span class="price">RM ${product.price.toFixed(2)}</span>
+                            <button class="btn-add" onclick="addToCart(${product.id})">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.addToCart = function(id) {
+            if (cart[id]) { cart[id].qty += 1; } 
+            else { const product = menuProducts.find(p => p.id === id); cart[id] = { ...product, qty: 1 }; }
+            updateCartUI();
+        };
+
+        window.changeQty = function(id, delta) {
+            if (!cart[id]) return;
+            cart[id].qty += delta;
+            if (cart[id].qty <= 0) delete cart[id];
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const keys = Object.keys(cart);
+            let subtotal = 0;
+            if (keys.length === 0) {
+                cartItemsContainer.innerHTML = `<div class="empty-message">Your cart is empty. Pick a dish to get started!</div>`;
+            } else {
+                cartItemsContainer.innerHTML = keys.map(id => {
+                    const item = cart[id];
+                    subtotal += item.price * item.qty;
+                    return `
+                        <div class="cart-row">
+                            <div>
+                                <strong>${item.name}</strong>
+                                <div class="cart-row-qty">
+                                    <button class="qty-btn" onclick="changeQty(${id}, -1)">-</button>
+                                    <span>${item.qty}</span>
+                                    <button class="qty-btn" onclick="changeQty(${id}, 1)">+</button>
+                                </div>
+                            </div>
+                            <div>RM ${(item.price * item.qty).toFixed(2)}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            const tax = subtotal * 0.06;
+            const grandTotal = subtotal + tax;
+            subtotalVal.textContent = `RM ${subtotal.toFixed(2)}`;
+            taxVal.textContent = `RM ${tax.toFixed(2)}`;
+            grandTotalVal.textContent = `RM ${grandTotal.toFixed(2)}`;
+        }
+
+        checkoutBtn.addEventListener('click', () => {
+            if (Object.keys(cart).length === 0) { alert("Your cart is empty!"); return; }
+            successModal.classList.add('active');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            successModal.classList.remove('active');
+            cart = {};
+            updateCartUI();
+        });
+
+        initMenu();
+    </script>
+</body>
+</html>

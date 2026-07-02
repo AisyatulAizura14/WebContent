@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" type="image/png" href="eskay.png">
+    <meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bistro Delight | Our Story</title>
+    <style>
+        :root {
+            --primary-color: #d9534f;
+            --secondary-color: #2c3e50;
+            --accent-color: #f1c40f;
+            --background-light: #f8f9fa;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+
+        body { 
+            background-color: var(--background-light); 
+            color: var(--text-dark); 
+            line-height: 1.6; 
+        }
+        
+        header { 
+            background-color: var(--secondary-color); 
+            color: var(--white); 
+            padding: 1rem 2rem; 
+        }
+
+        .nav-container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+
+        .logo h1 { 
+            color: var(--accent-color); 
+        }
+
+        nav a { 
+            color: var(--white); 
+            text-decoration: none; 
+            margin-left: 1.5rem; 
+            font-weight: 600; 
+        }
+
+        nav a:hover, nav a.active { 
+            color: var(--accent-color); 
+        }
+
+        .about-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200') no-repeat center center/cover;
+            height: 40vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            color: var(--white); 
+            text-align: center;
+        }
+
+        .about-hero h2 { 
+            font-size: 2.5rem;
+        }
+
+        .content-section { 
+            max-width: 800px; 
+            margin: 4rem auto; 
+            padding: 0 1.5rem; 
+            background: var(--white); 
+            padding: 3rem; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+        }
+
+        .content-section h3 { 
+            color: var(--secondary-color); 
+            margin-bottom: 1rem; 
+            font-size: 1.8rem; 
+            border-bottom: 2px solid var(--primary-color); 
+            padding-bottom: 0.5rem;
+        }
+
+        .content-section p { 
+            margin-bottom: 1.5rem; 
+            font-size: 1.1rem; 
+            color: #555; 
+            text-align: justify; 
+        }
+
+        footer { 
+            background: var(--secondary-color); 
+            color: #bbb; 
+            text-align: center; 
+            padding: 1.5rem; 
+            margin-top: 5rem; 
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><h1>Eskay Bistro Delight</h1></div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="menu.html">Order Menu</a>
+                <a href="about.html" class="active">Our Story</a>
+                <a href="reservation.html">Table Booking</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="about-hero">
+        <h2>Crafting Culinary Legacies Since 2015</h2>
+    </div>
+
+    <main class="content-section">
+        <h3>Our Corporate Philosophy</h3>
+        <p>Bistro Delight was founded with a singular, uncompromised vision: to blend corporate efficiency with high-end, artisan gastronomic experiences. What started as an upscale executive lounge has grown into a premiere multi-city dining establishment admired by food enthusiasts worldwide.</p>
+        
+        <h3>Meet Our Visionaries</h3>
+        <p>Our kitchen is strictly spearheaded by Michelin-trained culinarians who treat food as fine art. We strongly emphasize sourcing non-GMO, organic garden yields ensuring our community corporate clients experience premium vitality alongside unrivaled presentation taste structures.</p>
+    </main>
+
+    <footer><p>&copy; 2026 Eskay Bistro Delight Corporate System. All rights reserved.</p></footer>
+</body>
+</html>
